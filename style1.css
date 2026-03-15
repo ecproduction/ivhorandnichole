@@ -1,0 +1,581 @@
+/* Fonts */
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: #fff5f5;
+}
+
+/* Add blur over background */
+.hero::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('homebg.jpg') center/cover no-repeat fixed;
+  filter: blur(6px) brightness(0.85);
+  z-index: -2;
+}
+
+/* Navbar */
+.custom-nav {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+.navbar .nav-link {
+  color: #333;
+  margin-right: 15px;
+  font-weight: 500;
+}
+
+.navbar-logo {
+  width: 40px;       
+  height: 40px;
+  object-fit: cover;      /* ensures image fills circle */
+  border-radius: 50%;     /* makes it circular */
+}
+
+/* Corner Flowers */
+.corner-flower {
+  position: fixed;
+  width: 100px;
+  z-index: 10;
+}
+.left-flower { top: 0; left: 0; }
+.right-flower { top: 0; right: 0; }
+
+/* Hero Section */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh; /* full viewport at least */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* so content starts below navbar */
+  text-align: center;
+  color: #333;
+  padding-top: 120px; /* space for navbar */
+}
+.bg-video {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  opacity: 0.5;
+}
+
+/* Hero Card */
+.hero-card .logo {
+  width: 80px;
+  height: 80px;           /* kailangan din height para maging circle */
+  object-fit: cover;       /* ensures image fills circle */
+  border-radius: 50%;      /* makes it circular */
+  margin: 0 auto;          /* centers it horizontally */
+}
+
+/* Divider */
+.divider {
+  width: 50px;
+  height: 3px;
+  background: #F7E7CE;
+  margin: 10px auto;
+}
+
+/* Vines */
+.vine {
+  position: absolute;
+  bottom: -50px;
+  width: 100px;
+  height: 400px;
+  z-index: 1;
+  animation: sway 6s ease-in-out infinite alternate;
+}
+
+.left-vine {
+  left: 0;
+}
+
+.right-vine {
+  right: 0;
+}
+
+@keyframes sway {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(3deg); }
+  100% { transform: rotate(-3deg); }
+}
+
+/* Petals */
+#petals-container {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+  animation: floatPetal linear infinite;
+}
+
+@keyframes floatPetal {
+  0% {
+    transform: translateY(-50px) translateX(0) rotate(0deg) scale(0.5);
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  50% {
+    transform: translateY(50vh) translateX(20px) rotate(180deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) translateX(-20px) rotate(360deg) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* Hero Card */
+.hero-card {
+  background: rgba(255,255,255,0.85);
+  padding: 40px 30px;
+  border-radius: 15px;
+  max-width: 400px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.hero-card .logo {
+  width: 80px;
+}
+
+.divider {
+  width: 50px;
+  height: 3px;
+  background: #f28b82;
+  margin: 10px auto;
+}
+
+.date {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.details {
+  font-size: 16px;
+}
+
+/* Petals Animation */
+.petal {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%; /* makes it a circle */
+  opacity: 0.8;
+  animation: floatPetals linear infinite;
+}
+
+/* Keyframes with vertical float + side drift + rotation */
+@keyframes floatPetals {
+  0% {
+    transform: translateY(-50px) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(50vh) translateX(15px) rotate(180deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(110vh) translateX(-15px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.petal {
+  position: absolute;
+  pointer-events: none;
+  animation: floatPetals linear infinite;
+}
+
+@keyframes floatPetals {
+  0% {
+    transform: translateY(-50px) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  50% {
+    transform: translateY(50vh) translateX(15px) rotate(180deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(110vh) translateX(-15px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Vine Styling */
+.vine {
+  position: fixed;       /* spans viewport */
+  bottom: 0;
+  width: 100px;
+  height: 100%;          /* full height */
+  z-index: 1;
+}
+
+.left-vine { left: 0; }
+.right-vine { right: 0; }
+
+.vine path {
+  stroke-dasharray: 1000;          /* path length */
+  stroke-dashoffset: 1000;         /* hide path initially */
+  animation: growVine 5s forwards ease-in-out, sway 6s ease-in-out infinite alternate;
+  transform-origin: bottom center;
+}
+
+/* Vine growth animation along the path */
+@keyframes growVine {
+  0%   { stroke-dashoffset: 1000; opacity: 0; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+/* Gentle swaying */
+@keyframes sway {
+  0%   { transform: rotate(0deg); }
+  25%  { transform: rotate(2deg); }
+  50%  { transform: rotate(-2deg); }
+  75%  { transform: rotate(1deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Splash Screen Overlay */
+#splash-screen {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #fff5f5; /* soft background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; /* on top of everything */
+}
+
+/* Circular container for logo */
+.splash-circle {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+
+  /* Animate the circle & logo together */
+  opacity: 0;
+  transform: scale(0.5) rotate(-45deg);
+  animation: splashCircleAnim 3s forwards ease-in-out;
+}
+
+/* Logo inside circle */
+.splash-logo {
+  width: 150px;  
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;  /* ensures the logo is circular */
+}
+/* Logo animation: scale + rotate + settle */
+@keyframes splashCircleAnim {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) rotate(-45deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3) rotate(15deg);
+  }
+  80% {
+    transform: scale(1.1) rotate(-5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+
+/* Splash Screen Overlay */
+#splash-screen {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #fff5f5; /* soft background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* Circular container with animation */
+.splash-circle {
+  width: 250px;          /*  size of the ctn 200px */
+  height: 250px;         /* size of the ctn200px */
+  border-radius: 50%;  
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* Logo inside circle stays centered and scales naturally */
+.splash-logo {
+  width: 60%;   /* relative to container */
+  height: 60%;
+  object-fit: contain;
+}
+
+/* Circle + logo animation */
+@keyframes circleAnim {
+  0% {
+    transform: scale(0.5) rotate(-45deg);
+    opacity: 0;
+  }
+  40% {
+    transform: scale(1.3) rotate(20deg);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(1.1) rotate(-10deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Hero Card adjustments for Entourage */
+.hero-card {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  max-width: 600px;
+  margin: 100px auto 50px; /* top space for navbar */
+  padding: 40px 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* Title */
+.title {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  color: #6B8E23;
+  margin-bottom: 20px;
+}
+
+/* Section Titles */
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: #A0522D;
+  margin-bottom: 8px;
+}
+
+/* Paragraphs */
+.entourage-section p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+/* Button */
+.btn-gold {
+  background-color: #F7E7CE;
+  color: #6B8E23;
+  border: none;
+}
+.btn-gold:hover {
+  background-color: #FFE5B4;
+  color: #6B8E23;
+}
+
+/* Intro Overlay */
+#intro-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 245, 245, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9998; /* below splash screen if still visible */
+}
+
+.intro-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  color: #6B8E23;
+  opacity: 0;
+  transform: scale(0.8);
+  animation: introAnim 2.5s forwards ease-in-out;
+}
+
+/* Fade + scale animation */
+@keyframes introAnim {
+  0% { opacity: 0; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Intro Overlay */
+
+#intro-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255,245,245,0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 9998;
+  opacity: 1;
+}
+
+#intro-overlay .intro-content {
+  text-align: center;
+  animation: introAnim 0.8s ease forwards;
+}
+
+@keyframes introAnim {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Description text */
+.intro-desc {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.2rem;
+  color: #333;
+  margin-top: 1rem;
+  opacity: 0;
+  animation: introDescAnim 2.5s forwards ease-in-out;
+  animation-delay: 0.5s; /* slightly after main text */
+}
+
+/* Animations */
+@keyframes introAnim {
+  0% { opacity: 0; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes introDescAnim {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* GUIDES SECTION STYLING */
+.guides-section {
+  position: relative;
+  padding: 60px 0;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+}
+
+/* Inner Card / Container */
+.guide-card {
+  background: rgba(255, 248, 240, 0.85); /* light champagne with transparency */
+  backdrop-filter: blur(10px); /* soft blur effect */
+  border-radius: 25px; /* rounded corners */
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  max-width: 900px;
+}
+
+/* Floating Pulsing Flowers (behind the card) */
+.floating-flowers {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  pointer-events: none; /* flowers don’t block clicks */
+  z-index: 0; /* behind the card */
+}
+
+/* Individual flower styling */
+.floating-flowers .flower {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background-color: #F7E7CE; /* champagne shade */
+  border-radius: 50%;
+  animation: pulseFlower 4s infinite ease-in-out;
+  opacity: 0.7;
+  z-index: 0;
+}
+
+/* Social Icons Styling */
+.social-icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.social-icons .social-logo {
+  width: 35px; /* adjust size */
+  height: 35px;
+  transition: transform 0.3s;
+}
+
+.social-icons .social-logo:hover {
+  transform: scale(1.2); /* slight hover effect */
+}
+
+.shades-img{
+  max-width: 300px;
+  border-radius: 12px;
+  opacity: 0.95;
+}
+
+.attire-img{
+  max-width: 360px;
+  border-radius: 15px;
+}
+
+.entourage-container{
+  display:flex;
+  justify-content:center;
+}
+
+.entourage-card{
+  background: rgba(255, 248, 240, 0.85);
+  backdrop-filter: blur(8px);
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  max-width: 1000px;
+}
+
+.entourage-card h5{
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.entourage-card p{
+  margin-bottom: 10px;
+}
